@@ -4,7 +4,8 @@ const opinions = [
     "KLR650, one cylinder don't over do it",
     "LC500, luxury cars aren't supposed to sound like that",
     "991.1 Turbo 3RS",
-    "sardines > food you can eat"
+    "sardines > food you can eat",
+    "CJ5 = best sports car"
 ];
 
 // DOM elements
@@ -12,8 +13,15 @@ const wheel = document.getElementById('wheel');
 const resultContent = document.getElementById('resultContent');
 const result = document.getElementById('result');
 
-// Colors for the wheel segments
-const colors = ['#e74c3c', '#3498db', '#2ecc71', '#f1c40f', '#9b59b6', '#1abc9c'];
+// Colors for the wheel segments - deeper, more masculine tones
+const colors = [
+    '#8B0000', // Dark Red
+    '#1E3A8A', // Dark Blue
+    '#14532D', // Dark Green
+    '#713F12', // Brown
+    '#4C1D95', // Deep Purple
+    '#0F766E'  // Teal
+];
 
 // Create wheel segments
 function createWheel() {
@@ -63,13 +71,14 @@ function spinWheel() {
     
     // Calculate the angle for the selected segment
     const segmentAngle = 360 / opinions.length;
-    const targetAngle = (selectedIndex * segmentAngle) + (segmentAngle / 2);
+    // Calculate the target angle to position the selected segment at the top
+    const targetAngle = 360 - (selectedIndex * segmentAngle);
     
     // Calculate full rotations (5-7 full rotations)
     const fullRotations = 5 + Math.floor(Math.random() * 3);
     const spinDegrees = (fullRotations * 360);
     
-    // Calculate final rotation (full rotations + offset to land on target segment)
+    // Calculate final rotation (full rotations + offset to position selection at top)
     const finalDegree = spinDegrees + targetAngle;
     
     // Apply the rotation (negative for clockwise rotation)
